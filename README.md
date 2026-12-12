@@ -1,4 +1,7 @@
-# Signal graph
+<picture>
+  <source media="(max-width: 650px)" srcset="Docs~/cover-mobile.svg">
+  <img src="Docs~/cover.svg" width="100%" alt="Signal graph">
+</picture>
 
 Typed gameplay transitions with guards, explicit rejection and protection against reentrant signals.
 
