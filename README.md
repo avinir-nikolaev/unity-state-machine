@@ -7,6 +7,12 @@ Typed gameplay transitions with guards, explicit rejection and protection agains
 
 [![Core checks](https://github.com/avinir-nikolaev/unity-state-machine/actions/workflows/checks.yml/badge.svg)](https://github.com/avinir-nikolaev/unity-state-machine/actions/workflows/checks.yml)
 
+### Guard a jump
+
+![A grounded jump enters the air state. Landing returns to idle.](Docs~/motion.svg)
+
+A grounded jump enters the air state. Landing returns to idle.
+
 ### Try it
 
 Add the following Git URL in Unity 6 → Window → Package Manager → Install package from git URL.
