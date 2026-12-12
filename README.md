@@ -2,6 +2,8 @@
 
 Typed gameplay transitions with guards, explicit rejection and protection against reentrant signals.
 
+[![Core checks](https://github.com/megaaivantrack-commits/unity-state-machine/actions/workflows/checks.yml/badge.svg)](https://github.com/megaaivantrack-commits/unity-state-machine/actions/workflows/checks.yml)
+
 ### Try it
 
 Add the following Git URL in Unity 6 → Window → Package Manager → Install package from git URL.
