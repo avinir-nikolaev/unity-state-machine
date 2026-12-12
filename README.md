@@ -1,0 +1,42 @@
+# Signal graph
+
+Typed gameplay transitions with guards, explicit rejection and protection against reentrant signals.
+
+### Try it
+
+Add the following Git URL in Unity 6 → Window → Package Manager → Install package from git URL.
+
+`https://github.com/megaaivantrack-commits/unity-state-machine.git#v1.0.0`
+
+```csharp
+using Avinir.SignalGraph;
+
+bool grounded = true;
+var actor = new SignalGraph<Mode, Signal>(Mode.Idle)
+    .Allow(Mode.Idle, Signal.Jump, Mode.Air, () => grounded)
+    .Allow(Mode.Air, Signal.Land, Mode.Idle);
+actor.Send(Signal.Jump);
+
+// Declare these enums at file scope:
+// enum Mode { Idle, Air }
+// enum Signal { Jump, Land }
+```
+
+### Dispatch contract
+
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Air : Jump when grounded
+    Air --> Idle : Land
+```
+
+Use the enums shown in the comments. Register edges once, then send signals from an input or physics adapter. Subscribe to `Changed` for animation and sound. A duplicate state/signal pair throws during configuration.
+
+A missing edge, failed guard or nested call returns false. Guards run before the state changes. Observers run after commit, so a throwing observer leaves the new state in place. Queue follow-up signals in the caller for the next tick. Single-threaded.
+
+### Verify
+
+Run `dotnet run --project Checks~` with the .NET 10 SDK from a checkout. The [checks](Checks~/Program.cs) compile the same [source](Runtime/SignalGraph.cs) as the Unity assembly. Unity skips folders ending in `~`.
+
+[More Unity projects](https://github.com/megaaivantrack-commits)

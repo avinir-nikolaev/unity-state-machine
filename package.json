@@ -1,0 +1,10 @@
+{
+  "name": "com.avinir.state-machine",
+  "version": "1.0.0",
+  "displayName": "Signal graph",
+  "description": "Typed gameplay transitions with guards, explicit rejection and protection against reentrant signals.",
+  "unity": "6000.0",
+  "author": {
+    "name": "Avinir Nikolaev"
+  }
+}
